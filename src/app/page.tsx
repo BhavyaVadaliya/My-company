@@ -1,25 +1,21 @@
-import { Hero } from '@/components/sections/Hero'
-import { Services } from '@/components/sections/Services'
-import { Portfolio } from '@/components/sections/Portfolio'
-import { WhyChooseUs } from '@/components/sections/WhyChooseUs'
-import { Process } from '@/components/sections/Process'
-import { Technologies } from '@/components/sections/Technologies'
-import { Pricing } from '@/components/sections/Pricing'
-import { Testimonials } from '@/components/sections/Testimonials'
-import { CTA } from '@/components/sections/CTA'
+import { HeroV2 } from '@/components/sections/HeroV2'
+import { ServicesV2 } from '@/components/sections/ServicesV2'
+import { StatsV2 } from '@/components/sections/StatsV2'
+import { PortfolioV2 } from '@/components/sections/PortfolioV2'
+import { ProcessV2 } from '@/components/sections/ProcessV2'
+import { TestimonialsV2 } from '@/components/sections/TestimonialsV2'
+import { ContactCtaSection } from '@/components/sections/ContactCta'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-dark-950">
-      <Hero />
-      <Services />
-      <Portfolio />
-      <WhyChooseUs />
-      <Process />
-      <Technologies />
-      <Pricing />
-      <Testimonials />
-      <CTA />
+    <main>
+      <HeroV2 />
+      <ServicesV2 />
+      <StatsV2 />
+      <PortfolioV2 />
+      <ProcessV2 />
+      <TestimonialsV2 />
+      <ContactCtaSection />
     </main>
   )
 }

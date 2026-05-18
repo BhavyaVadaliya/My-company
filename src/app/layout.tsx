@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Sora } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 
-const geist = Geist({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-inter',
 })
 
-const geistMono = Geist_Mono({
+const sora = Sora({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-sora',
 })
 
 export const metadata: Metadata = {
@@ -69,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang='en' className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang='en' className={`${inter.variable} ${sora.variable}`}>
       <head>
         {/* Preconnect to external resources */}
         <link rel='preconnect' href='https://fonts.googleapis.com' />
@@ -83,9 +83,9 @@ export default function RootLayout({
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
 
         {/* Theme color */}
-        <meta name='theme-color' content='#0F0F1E' />
+        <meta name='theme-color' content='#0066ff' />
       </head>
-      <body className='bg-dark-900 text-white antialiased flex flex-col min-h-screen'>
+      <body className='bg-white text-neutral-text antialiased flex flex-col min-h-screen'>
         <Header />
         <div className="flex-grow">
           {children}

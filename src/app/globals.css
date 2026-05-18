@@ -1,67 +1,105 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-500: #0088ff;
-  --color-primary-600: #0066cc;
-  --color-primary-700: #004999;
-  
-  --color-secondary-50: #f5f3ff;
-  --color-secondary-500: #8b00ff;
-  --color-secondary-600: #7000cc;
-  --color-secondary-700: #550099;
-  
-  --color-accent-cyan: #00d9ff;
-  --color-accent-green: #00ff88;
-  --color-accent-red: #ff0054;
-  
-  --color-dark-50: #f8f8f8;
-  --color-dark-100: #f0f0f0;
-  --color-dark-800: #1a1a2e;
-  --color-dark-900: #0f0f1e;
-  --color-dark-950: #0a0a14;
+  /* Brand colors */
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #e0e9ff;
+  --color-brand-200: #c2d4ff;
+  --color-brand-500: #0066ff;
+  --color-brand-600: #0052cc;
+  --color-brand-700: #003d99;
+  --color-brand-900: #001a4d;
 
-  --animate-float: float 3s ease-in-out infinite;
-  --animate-glow: glow 2s ease-in-out infinite;
-  --animate-shimmer: shimmer 2s infinite;
-  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  
-  --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
-  --shadow-glow-lg: 0 0 40px rgba(0, 217, 255, 0.5);
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 20px 50px rgba(0, 0, 0, 0.4);
+  --color-accent-50: #fff7ed;
+  --color-accent-500: #ff6b35;
+  --color-accent-600: #e55a24;
+  --color-accent-700: #cc4819;
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+  --color-neutral-text: #1a1a2e;
+  --color-neutral-light: #6b7280;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+
+  /* Custom fonts mapped to next/font variables */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sora), system-ui, sans-serif;
+
+  /* Animations */
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+  --animate-slide-left: slide-left 0.6s ease-out forwards;
+  --animate-slide-right: slide-right 0.6s ease-out forwards;
+  --animate-scale-in: scale-in 0.6s ease-out forwards;
+  --animate-float-slow: float-slow 3s ease-in-out infinite;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --shadow-button: 0 4px 12px rgba(0, 102, 255, 0.2);
+
+  @keyframes slide-up {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
-  
-  @keyframes glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.6); }
+  @keyframes slide-left {
+    0% { opacity: 0; transform: translateX(-40px); }
+    100% { opacity: 1; transform: translateX(0); }
   }
-  
-  @keyframes shimmer {
-    0% { background-position: -1000px 0; }
-    100% { background-position: 1000px 0; }
+  @keyframes slide-right {
+    0% { opacity: 0; transform: translateX(40px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scale-in {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px); opacity: 0.5; }
+    50% { transform: translateY(-20px); opacity: 1; }
   }
 }
 
+/* Custom CSS variables */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #1a1a2e;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: #0066ff;
+  color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #0066ff;
+  border-radius: 5px;
+  border: 2px solid white;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #0052cc;
 }
