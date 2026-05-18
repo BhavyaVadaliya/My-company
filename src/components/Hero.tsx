@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Play, Sparkles, Volume2, Maximize2 } from "lucide-react";
+import { Terminal, Sparkles, ArrowRight, Play, Maximize2, ShieldCheck, Database, Cpu } from "lucide-react";
 
 export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,7 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const timelineTimeRef = useRef<HTMLSpanElement>(null);
 
-  // Framer Motion parallax values for text (fallback / backup layer scroll)
+  // Scroll parallax transformations for the main text block
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -29,25 +29,22 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
 
     if (!containerRef.current || !mockupRef.current || !overlayRef.current || !progressBarRef.current) return;
 
-    // Sticky pinning using GSAP ScrollTrigger
+    // Premium Pinned GSAP scrub timeline
     const scrollTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
         end: "bottom bottom",
-        scrub: 1, // smooth scrub transition
+        scrub: 1.2, // Premium damped scroll-to-zoom scrub
         invalidateOnRefresh: true,
       },
     });
 
-    // 1. Zoom in the glassmorphic mockup frame
-    // 2. Intensify the dark gradient overlay inside the mockup frame
-    // 3. Drive the video progress seek line to 100%
     scrollTimeline
       .to(mockupRef.current, {
-        scale: 1.15,
-        y: -40,
-        ease: "none",
+        scale: 1.12,
+        y: -30,
+        ease: "power2.inOut",
       })
       .to(overlayRef.current, {
         opacity: 0.85,
@@ -58,7 +55,7 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
         ease: "none",
       }, 0);
 
-    // Custom ticker to animate the text timestamp (0:00 to 0:10) based on scroll progress
+    // Timeline count progression
     ScrollTrigger.create({
       trigger: containerRef.current,
       start: "top top",
@@ -67,7 +64,7 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
       onUpdate: (self) => {
         if (timelineTimeRef.current) {
           const seconds = Math.floor(self.progress * 10);
-          timelineTimeRef.current.textContent = `0:0${seconds} / 0:10`;
+          timelineTimeRef.current.textContent = `DEPLOY STATUS: 0${seconds}% COMPLETE`;
         }
       },
     });
@@ -88,21 +85,21 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
+        staggerChildren: 0.1,
+        delayChildren: 0.15,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { y: 40, opacity: 0 },
+    hidden: { y: 25, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
         type: "spring",
         stiffness: 90,
-        damping: 14,
+        damping: 16,
       },
     },
   };
@@ -111,52 +108,53 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
     <section
       ref={containerRef}
       id="home"
-      className="relative h-[200vh] bg-gradient-to-b from-[#0a0e27] to-[#14183d] text-white overflow-hidden"
+      className="relative h-[200vh] bg-gradient-to-b from-[#faf9f5] to-[#f4f3ed] text-[#1a1d20] overflow-hidden"
     >
-      {/* 1. Background Orb Animations */}
-      {/* Cyan Orb - moves smoothly in looping X+Y pattern */}
-      <motion.div
-        animate={{
-          x: [0, 80, -60, 110, 0],
-          y: [0, 130, 40, -90, 0],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 15,
-          ease: "easeInOut",
-        }}
-        className="absolute top-[15vh] left-[20vw] w-[35vw] h-[35vw] rounded-full bg-[#00d4ff]/10 blur-[130px] mix-blend-screen pointer-events-none z-0"
-      />
+      {/* Structural layout outline background lines to maintain blueprint sophistication */}
+      <div className="absolute left-[8vw] inset-y-0 w-[1px] bg-zinc-200/50 pointer-events-none hidden xl:block z-10" />
+      <div className="absolute right-[8vw] inset-y-0 w-[1px] bg-zinc-200/50 pointer-events-none hidden xl:block z-10" />
 
-      {/* Purple Orb - moves in opposite looping X+Y pattern */}
+      {/* Elegant, clean background color blends - minimal opacity for premium feeling */}
       <motion.div
         animate={{
-          x: [0, -100, 70, -40, 0],
-          y: [0, -90, 120, 50, 0],
+          x: [0, 40, -30, 50, 0],
+          y: [0, 70, 20, -50, 0],
         }}
         transition={{
           repeat: Infinity,
           duration: 20,
           ease: "easeInOut",
         }}
-        className="absolute bottom-[20vh] right-[15vw] w-[32vw] h-[32vw] rounded-full bg-[#7c3aed]/10 blur-[130px] mix-blend-screen pointer-events-none z-0"
+        className="absolute top-[15vh] left-[20vw] w-[30vw] h-[30vw] rounded-full bg-[#0d6852]/3 blur-[120px] mix-blend-multiply pointer-events-none z-0"
       />
 
-      {/* Grid background layer */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <motion.div
+        animate={{
+          x: [0, -60, 40, -25, 0],
+          y: [0, -50, 60, 30, 0],
+        }}
+        transition={{
+          repeat: Infinity,
+          duration: 25,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-[20vh] right-[20vw] w-[28vw] h-[28vw] rounded-full bg-[#1c2582]/3 blur-[120px] mix-blend-multiply pointer-events-none z-0"
+      />
 
-      {/* Pinned Sticky Wrapper */}
+      {/* Corporate dot mesh matrix overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.012)_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
+
+      {/* Sticky layout container */}
       <div 
         ref={stickyRef}
         className="sticky top-0 w-full h-screen flex flex-col justify-between py-24 px-6 z-10 overflow-hidden"
       >
-        {/* Ambient Top Shadow Overlay */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#0a0e27] to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#faf9f5] to-transparent pointer-events-none" />
 
-        {/* Centered Main Content Area */}
-        <div className="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto w-full text-center gap-10">
+        {/* Center Content block */}
+        <div className="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full text-center gap-10">
           
-          {/* Headline, Subhead, CTA (hooked to Framer Motion entry stagger + Parallax scroll) */}
+          {/* Headline Copy Group */}
           <motion.div
             ref={textRef}
             style={{ y: textY, opacity: textOpacity }}
@@ -165,148 +163,169 @@ export default function Hero({ preloaderDone }: { preloaderDone: boolean }) {
             animate={animateState}
             className="flex flex-col items-center gap-6 relative z-20 select-none"
           >
-            {/* Upper Badge */}
+            {/* Professional upper badge */}
             <motion.div
               variants={itemVariants as any}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[10px] font-black uppercase tracking-widest text-cyan-400"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/70 border border-zinc-200/70 backdrop-blur-md text-[9px] font-black uppercase tracking-widest text-[#0d6852] shadow-sm font-mono"
             >
-              <Sparkles size={10} className="animate-pulse" />
-              <span>Next-Gen Paradigm</span>
+              <Sparkles size={9} className="text-[#0d6852]" />
+              <span>Enterprise Cloud & Infrastructure</span>
             </motion.div>
 
-            {/* Main Headline */}
+            {/* Premium Corporate Headline */}
             <motion.h1
               variants={itemVariants as any}
-              className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05] bg-clip-text text-transparent bg-gradient-to-b from-white to-zinc-400"
+              className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-zinc-900"
             >
-              Welcome to Future <br />
-              <span className="animate-gradient-text bg-gradient-to-r from-[#00d4ff] via-[#7c3aed] to-[#00d4ff] text-transparent bg-clip-text font-black italic">
-                Vision
+              Engineered for Infinite <br />
+              <span className="animate-gradient-text bg-gradient-to-r from-[#1c2582] via-[#0d6852] to-[#1c2582] text-transparent bg-clip-text font-black">
+                Scale
               </span>
             </motion.h1>
 
-            {/* Subheading */}
+            {/* Sophisticated Corporate Subheading */}
             <motion.p
               variants={itemVariants as any}
-              className="max-w-xl text-zinc-400 text-sm md:text-base leading-relaxed tracking-wide font-normal"
+              className="max-w-2xl text-zinc-550 text-xs md:text-sm leading-relaxed tracking-wide font-normal"
             >
-              Experience the power of next-generation design and technology. Defy absolute bounds and construct gorgeous layout systems built for the modern edge.
+              We construct highly resilient multi-cloud architectures, secure zero-trust enterprise network layers, and cognitive AI integration pipelines for leading global organizations demanding absolute stability.
             </motion.p>
 
-            {/* CTA Button with Glow Shadows & Hover Transforms */}
-            <motion.div variants={itemVariants as any} className="mt-2">
+            {/* High-contrast functional action buttons */}
+            <motion.div variants={itemVariants as any} className="flex items-center gap-4 mt-2">
               <motion.button
-                whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0px 0px 25px rgba(0, 212, 255, 0.4)",
-                  borderColor: "rgba(0, 212, 255, 0.6)"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  const content = document.getElementById("process");
+                  if (content) content.scrollIntoView({ behavior: "smooth" });
                 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 350, damping: 18 }}
+                className="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white font-black uppercase tracking-widest text-[9px] px-7 py-3.5 rounded-full border border-zinc-800 transition-colors shadow-lg cursor-none"
+                data-cursor="hover"
+              >
+                Request Demo <ArrowRight size={12} />
+              </motion.button>
+
+              <motion.button
+                whileHover={{ scale: 1.03, backgroundColor: "rgba(24,24,27,0.03)" }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   const content = document.getElementById("explore-content");
                   if (content) content.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="relative flex items-center justify-center bg-white text-[#0a0e27] font-black uppercase tracking-widest text-[11px] px-8 py-4 rounded-full border border-white/20 transition-colors shadow-2xl cursor-none"
+                className="flex items-center bg-transparent text-zinc-700 hover:text-zinc-900 font-black uppercase tracking-widest text-[9px] px-7 py-3.5 rounded-full border border-zinc-200 transition-all cursor-none"
                 data-cursor="hover"
-                data-cursor-text="GOTO"
               >
-                Explore Now
+                Read Docs
               </motion.button>
             </motion.div>
           </motion.div>
 
-          {/* 2. Glassmorphic Mock Video Frame / Dashboard UI Console */}
+          {/* 2. Systems Terminal / Server Deployment Dashboard */}
           <motion.div
             ref={mockupRef}
-            initial={{ scale: 0.8, opacity: 0, y: 100 }}
+            initial={{ scale: 0.8, opacity: 0, y: 80 }}
             animate={preloaderDone ? { scale: 0.8, opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl h-[280px] sm:h-[360px] rounded-3xl border border-white/10 bg-zinc-950/20 backdrop-blur-md overflow-hidden shadow-2xl flex flex-col justify-between p-4 cursor-none"
-            data-cursor="drag"
-            data-cursor-text="PLAY"
+            transition={{ delay: 0.7, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full max-w-4xl h-[280px] sm:h-[360px] rounded-3xl border border-zinc-200/80 bg-white/80 backdrop-blur-md overflow-hidden shadow-xl flex flex-col justify-between p-4 cursor-none z-10"
+            data-cursor="hover"
+            data-cursor-text="VIEW"
           >
-            {/* Moving SPECULAR sheen or background shifts */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#00d4ff]/5 to-[#7c3aed]/5 opacity-60 pointer-events-none" />
+            {/* Shimmer inside dashboard */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#1c2582]/2 to-[#0d6852]/2 opacity-50 pointer-events-none" />
 
-            {/* Interactive Particle simulation background */}
-            <div className="absolute inset-0 bg-[radial-gradient(rgba(0,212,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-
-            {/* Darkening Gradient Overlay whose intensity increases with scroll */}
-            <div 
-              ref={overlayRef}
-              className="absolute inset-0 bg-gradient-to-t from-black via-zinc-950/60 to-transparent opacity-10 pointer-events-none transition-opacity" 
-            />
-
-            {/* Mock Video Console Top Header bar */}
-            <div className="relative z-10 flex justify-between items-center w-full bg-white/5 border border-white/5 px-4 py-2.5 rounded-2xl backdrop-blur-md">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
+            {/* Corporate Terminal Header */}
+            <div className="relative z-10 flex justify-between items-center w-full bg-zinc-150/70 border border-zinc-200/50 px-4 py-2.5 rounded-2xl backdrop-blur-md">
+              <div className="flex items-center gap-1.5">
+                <Terminal size={12} className="text-zinc-500" />
+                <span className="text-[9px] font-black tracking-widest text-zinc-500 uppercase select-none font-mono">
+                  ANTIGRAVITY CLOUD DEPLOYMENT CONSOLE
+                </span>
               </div>
-              <span className="text-[10px] font-black tracking-widest text-zinc-500 uppercase select-none">
-                PREVIEW: CORE SYSTEMS VIDEO
-              </span>
-              <Maximize2 size={12} className="text-zinc-500" />
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-yellow-450" />
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+              </div>
             </div>
 
-            {/* Center Play Icon Overlay */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-              <motion.div 
-                animate={{ scale: [1, 1.06, 1] }}
-                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                className="w-16 h-16 rounded-full bg-white/5 border border-white/15 backdrop-blur-xl flex items-center justify-center shadow-xl shadow-black/30 group-hover:scale-110 transition-transform cursor-none"
-              >
-                <Play size={20} className="text-white fill-white ml-1 translate-x-[1px]" />
-              </motion.div>
-            </div>
-
-            {/* Mock Video Console Player Controls Track */}
-            <div className="relative z-10 w-full bg-zinc-950/80 border border-white/5 p-4 rounded-2xl backdrop-blur-xl flex flex-col gap-3">
+            {/* Inner Dashboard Telemetry - Represents actual IT logs rather than movie player */}
+            <div className="relative flex-1 w-full flex items-center justify-between px-10 py-6 z-10">
               
-              {/* Playback Seek Line track */}
-              <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden relative">
+              {/* Left Column: Build status logs */}
+              <div className="flex flex-col gap-2.5 text-left font-mono text-[9px] text-zinc-400 select-none max-w-xs">
+                <div className="flex items-center gap-2 text-zinc-600">
+                  <span>$ antctl deploy --cluster=global-edge</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-emerald-700">
+                  <ShieldCheck size={10} />
+                  <span>✓ ZERO-TRUST GATEWAYS: ONLINE</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-emerald-700">
+                  <Database size={10} />
+                  <span>✓ COGNITIVE DB INTEGRITY: SECURED (SSL)</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-zinc-500 animate-pulse">
+                  <Cpu size={10} className="text-[#1c2582]" />
+                  <span>COMPILING SERVER NODES...</span>
+                </div>
+              </div>
+
+              {/* Right Column: Simulated Live network charts */}
+              <div className="flex items-end gap-3 h-28 pr-6 select-none">
+                <div className="w-6 bg-zinc-100 border border-zinc-200 rounded-t h-[60%] relative overflow-hidden">
+                  <div className="absolute inset-x-0 bottom-0 bg-[#0d6852]/10 h-[50%]" />
+                </div>
+                <div className="w-6 bg-zinc-100 border border-zinc-200 rounded-t h-[85%] relative overflow-hidden">
+                  <div className="absolute inset-x-0 bottom-0 bg-[#1c2582]/10 h-[80%]" />
+                </div>
+                <div className="w-6 bg-zinc-100 border border-zinc-200 rounded-t h-[45%] relative overflow-hidden">
+                  <div className="absolute inset-x-0 bottom-0 bg-[#0d6852]/10 h-[30%]" />
+                </div>
+              </div>
+
+            </div>
+
+            {/* deployment Progress track */}
+            <div className="relative z-10 w-full bg-zinc-50/90 border border-zinc-200/50 p-4 rounded-2xl backdrop-blur-xl flex flex-col gap-3">
+              <div className="h-1 w-full bg-zinc-200 rounded-full overflow-hidden relative">
                 <div 
                   ref={progressBarRef}
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] w-[5%] shadow-[0_0_8px_rgba(0,212,255,0.7)]" 
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#1c2582] to-[#0d6852] w-[5%] shadow-[0_0_8px_rgba(28,37,130,0.15)]" 
                 />
               </div>
 
-              {/* Controls Footer */}
-              <div className="flex justify-between items-center text-[10px] font-bold text-zinc-400">
-                <div className="flex items-center gap-4">
-                  <Play size={12} className="text-white fill-white cursor-none" />
-                  <span ref={timelineTimeRef}>0:00 / 0:10</span>
+              <div className="flex justify-between items-center text-[9px] font-bold text-zinc-500 font-mono">
+                <div className="flex items-center gap-2">
+                  <span ref={timelineTimeRef}>DEPLOY STATUS: 00% COMPLETE</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Volume2 size={12} className="text-zinc-400" />
-                  <span>1080p</span>
+                  <span>ZONE: global-us-east</span>
+                  <span>SSL v1.3</span>
                 </div>
               </div>
-
             </div>
           </motion.div>
 
         </div>
 
-        {/* 5. Scroll bounce Indicator */}
+        {/* 5. Scroll Bounce Indicator */}
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           onClick={() => {
-            const content = document.getElementById("explore-content");
+            const content = document.getElementById("process");
             if (content) content.scrollIntoView({ behavior: "smooth" });
           }}
           className="relative z-20 flex flex-col items-center gap-2 cursor-none select-none"
           data-cursor="hover"
-          data-cursor-text="EXPLORE"
+          data-cursor-text="SCROLL"
         >
-          <span className="text-[9px] font-black tracking-widest text-zinc-500 uppercase">
-            Scroll to explore
+          <span className="text-[9px] font-black tracking-widest text-zinc-400 uppercase font-mono">
+            Scroll to deploy
           </span>
-          <div className="w-5 h-9 rounded-full border-2 border-zinc-800 flex justify-center p-1">
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+          <div className="w-5 h-8 rounded-full border border-zinc-300 flex justify-center p-1 bg-white/60">
+            <div className="w-1 h-1.5 rounded-full bg-[#0d6852]" />
           </div>
         </motion.div>
 

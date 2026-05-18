@@ -29,11 +29,11 @@ export default function TextReveal() {
       chars,
       { 
         opacity: 0.15, 
-        color: "#52525b" // zinc-600
+        color: "#d4d4d8" // zinc-300 in light mode
       },
       {
         opacity: 1,
-        color: "#ffffff", // white
+        color: "#18181b", // deep charcoal in light mode
         stagger: 0.05,
         ease: "power1.out",
       }
@@ -55,18 +55,18 @@ export default function TextReveal() {
     <section
       id="explore-content"
       ref={containerRef}
-      className="relative min-h-[80vh] flex items-center justify-center bg-black px-6 py-32 select-none border-y border-zinc-900/60 overflow-hidden"
+      className="relative min-h-[80vh] flex items-center justify-center bg-[#fafaf9] px-6 py-32 select-none border-y border-zinc-200/60 overflow-hidden"
     >
       {/* Background soft lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[30%] bg-violet-600/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[30%] bg-[#0d6852]/3 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
-        <span className="text-[10px] font-black tracking-widest text-violet-500 uppercase block mb-8">
+        <span className="text-[10px] font-black tracking-widest text-[#0d6852] uppercase block mb-8">
           Core philosophy
         </span>
         <h2
           ref={textRef}
-          className="text-2xl sm:text-5xl font-black leading-relaxed sm:leading-loose tracking-wide uppercase text-zinc-600"
+          className="text-2xl sm:text-5xl font-black leading-relaxed sm:leading-loose tracking-wide uppercase text-zinc-300"
         >
           {phrase.split(" ").map((word, idx) => (
             <span key={idx} className="inline-block mr-4 mb-2 select-none">

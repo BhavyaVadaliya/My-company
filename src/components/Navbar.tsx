@@ -24,33 +24,33 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-40 p-6 flex justify-between items-center w-full max-w-7xl mx-auto">
       {/* Brand logo */}
       <div 
-        className="flex items-center gap-2 text-white font-black tracking-wider text-xl select-none" 
+        className="flex items-center gap-2 text-zinc-900 font-black select-none" 
         data-cursor="hover" 
-        data-cursor-text="ANTIGRAVITY"
+        data-cursor-text="SYSTEMS"
       >
-        <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 shadow-md shadow-violet-500/20">
-          <Activity className="text-white shrink-0" size={18} />
+        <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-tr from-[#0d6852] to-[#1c2582] shadow-sm">
+          <Activity className="text-white shrink-0" size={16} />
         </div>
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-400">
-          ANTIGRAVITY
+        <span className="bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-700 font-black tracking-widest text-xs uppercase font-mono">
+          ANTIGRAVITY SYSTEMS
         </span>
       </div>
 
       {/* Desktop navigation menu */}
-      <nav className="hidden md:flex items-center gap-1 bg-black/35 border border-white/5 backdrop-blur-xl px-2 py-1.5 rounded-full shadow-lg shadow-black/20">
+      <nav className="hidden md:flex items-center gap-1 bg-white/60 border border-zinc-200/50 backdrop-blur-xl px-2 py-1.5 rounded-full shadow-lg shadow-zinc-100/30">
         {navItems.map((item) => (
           <button
             key={item}
             onClick={() => handleNavClick(item)}
             className={`relative px-4 py-2 text-sm font-semibold transition-colors duration-300 rounded-full cursor-none ${
-              activeItem === item ? "text-white" : "text-zinc-400 hover:text-white"
+              activeItem === item ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"
             }`}
             data-cursor="hover"
           >
             {activeItem === item && (
               <motion.span
                 layoutId="activeNavBackground"
-                className="absolute inset-0 bg-white/10 rounded-full"
+                className="absolute inset-0 bg-zinc-900/5 border border-zinc-900/5 rounded-full"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}
@@ -63,7 +63,7 @@ export default function Navbar() {
       <div className="hidden md:block">
         <button
           onClick={() => handleNavClick("Contact")}
-          className="flex items-center gap-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full cursor-none transition-all duration-300 shadow-md shadow-violet-600/10 hover:shadow-violet-600/30 border border-violet-400/20"
+          className="flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full cursor-none transition-all duration-300 shadow-md shadow-zinc-950/10 hover:shadow-zinc-950/20 border border-zinc-800/10"
           data-cursor="hover"
           data-cursor-text="TALK"
         >
@@ -74,7 +74,7 @@ export default function Navbar() {
       {/* Mobile menu trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden text-white bg-black/40 border border-white/10 p-2.5 rounded-full cursor-none focus:outline-none"
+        className="md:hidden text-zinc-900 bg-white/70 border border-zinc-200 p-2.5 rounded-full cursor-none focus:outline-none"
         data-cursor="hover"
       >
         {isOpen ? <X size={18} /> : <Menu size={18} />}
@@ -88,14 +88,14 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute top-24 left-6 right-6 z-50 bg-zinc-950/95 border border-white/10 backdrop-blur-xl rounded-3xl p-6 flex flex-col gap-4 shadow-2xl md:hidden"
+            className="absolute top-24 left-6 right-6 z-50 bg-white/95 border border-zinc-200/80 backdrop-blur-xl rounded-3xl p-6 flex flex-col gap-4 shadow-2xl md:hidden"
           >
             {navItems.map((item) => (
               <button
                 key={item}
                 onClick={() => handleNavClick(item)}
-                className={`py-3 px-4 text-left text-lg font-semibold border-b border-white/5 transition-colors ${
-                  activeItem === item ? "text-violet-400" : "text-zinc-300"
+                className={`py-3 px-4 text-left text-lg font-semibold border-b border-zinc-100 transition-colors ${
+                  activeItem === item ? "text-[#0d6852]" : "text-zinc-650"
                 }`}
               >
                 {item}
@@ -103,7 +103,7 @@ export default function Navbar() {
             ))}
             <button 
               onClick={() => handleNavClick("Contact")}
-              className="flex items-center justify-between bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold p-4 rounded-2xl mt-4"
+              className="flex items-center justify-between bg-zinc-900 hover:bg-zinc-800 text-white font-bold p-4 rounded-2xl mt-4"
             >
               Let&apos;s Build <ArrowUpRight size={18} />
             </button>

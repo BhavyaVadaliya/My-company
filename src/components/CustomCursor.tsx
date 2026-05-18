@@ -64,21 +64,21 @@ export default function CustomCursor() {
     default: {
       width: 12,
       height: 12,
-      backgroundColor: "rgba(255, 255, 255, 0.95)",
+      backgroundColor: "rgba(24, 24, 27, 0.95)",
       mixBlendMode: "difference" as const,
     },
     hover: {
       width: 64,
       height: 64,
-      backgroundColor: "rgba(139, 92, 246, 0.2)",
-      border: "1px solid rgba(139, 92, 246, 0.6)",
+      backgroundColor: "rgba(13, 104, 82, 0.08)",
+      border: "1px solid rgba(13, 104, 82, 0.4)",
       mixBlendMode: "normal" as const,
     },
     drag: {
       width: 80,
       height: 80,
-      backgroundColor: "rgba(6, 182, 212, 0.25)",
-      border: "1px solid rgba(6, 182, 212, 0.6)",
+      backgroundColor: "rgba(59, 66, 196, 0.08)",
+      border: "1px solid rgba(59, 66, 196, 0.4)",
       mixBlendMode: "normal" as const,
     }
   };
@@ -87,7 +87,7 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed left-0 top-0 z-50 hidden md:flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-bold tracking-widest text-white uppercase backdrop-blur-[2px]"
+      className="pointer-events-none fixed left-0 top-0 z-50 hidden md:flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-bold tracking-widest uppercase backdrop-blur-[2px]"
       style={{
         x: cursorXSpring,
         y: cursorYSpring,
@@ -102,7 +102,7 @@ export default function CustomCursor() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
-            className="text-center select-none text-zinc-100 px-2 drop-shadow-md text-xs font-semibold"
+            className="text-center select-none text-zinc-850 px-2 drop-shadow-sm text-[10px] font-black"
           >
             {cursorText}
           </motion.span>

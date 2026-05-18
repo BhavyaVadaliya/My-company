@@ -48,35 +48,43 @@ export default function HorizontalScroll() {
   const projects = [
     {
       id: "01",
-      title: "Nebula OS",
-      category: "Creative Engineering",
-      icon: <Layers className="text-violet-400" size={28} />,
-      gradient: "from-violet-600/30 to-indigo-950/30",
-      description: "A spatial operating system interface running fully in the browser with 120fps fluid simulation.",
+      title: "Nexus Cloud Platform",
+      category: "Cloud Infrastructure",
+      categoryColor: "text-[#0d6852]",
+      themeColor: "#0d6852",
+      icon: <Layers className="text-[#0d6852]" size={28} />,
+      gradient: "from-[#0d6852]/5 to-zinc-100",
+      description: "Automated Kubernetes cluster orchestrators and multi-cloud load managers with fail-safe visual mapping.",
     },
     {
       id: "02",
-      title: "Aetherial Labs",
-      category: "Brand Immersive",
-      icon: <Compass className="text-cyan-400" size={28} />,
-      gradient: "from-cyan-600/30 to-teal-950/30",
-      description: "WebGL visualizers mapping global climate fluctuations through algorithmic sonic patterns.",
+      title: "Apex Routing Engine",
+      category: "Enterprise Security",
+      categoryColor: "text-[#1c2582]",
+      themeColor: "#1c2582",
+      icon: <Compass className="text-[#1c2582]" size={28} />,
+      gradient: "from-[#1c2582]/5 to-zinc-100",
+      description: "Real-time edge transactions router executing end-to-end TLS encryption with sub-10ms redirection.",
     },
     {
       id: "03",
-      title: "Quantum Engine",
-      category: "3D Animation",
-      icon: <Zap className="text-amber-400" size={28} />,
-      gradient: "from-amber-600/30 to-orange-950/30",
-      description: "A physics engine built for lightning-fast DOM rendering and responsive particle fields.",
+      title: "Sentinel Edge Firewall",
+      category: "Autonomous Defense",
+      categoryColor: "text-[#0d6852]",
+      themeColor: "#0d6852",
+      icon: <Zap className="text-[#0d6852]" size={28} />,
+      gradient: "from-[#0d6852]/5 to-zinc-100",
+      description: "Threat vector scanning and automated DDoS mitigation pathways protecting core databases and global API endpoints.",
     },
     {
       id: "04",
-      title: "Chronos",
-      category: "Temporal UI",
-      icon: <Code className="text-fuchsia-400" size={28} />,
-      gradient: "from-fuchsia-600/30 to-pink-950/30",
-      description: "A time-travel debugging system mapped to fluid scroll actions and history scrubbers.",
+      title: "Syncra Core Ledger",
+      category: "Cognitive Database",
+      categoryColor: "text-[#1c2582]",
+      themeColor: "#1c2582",
+      icon: <Code className="text-[#1c2582]" size={28} />,
+      gradient: "from-[#1c2582]/5 to-zinc-100",
+      description: "Ultra-high-throughput financial database engines running automated state reconciliation under SOC2 safeguards.",
     },
   ];
 
@@ -84,7 +92,7 @@ export default function HorizontalScroll() {
     <section 
       ref={containerRef} 
       id="showcase" 
-      className="relative bg-zinc-950 overflow-hidden border-b border-zinc-900/60"
+      className="relative bg-[#f4f4f0] overflow-hidden border-b border-zinc-200/60"
     >
       {/* Horizontal Scroll Track */}
       <div 
@@ -93,15 +101,15 @@ export default function HorizontalScroll() {
       >
         {/* Intro Slide */}
         <div className="w-[80vw] sm:w-[350px] flex flex-col justify-center shrink-0">
-          <span className="text-[10px] font-black tracking-widest text-violet-500 uppercase mb-4">
-            Curated Lab Works
+          <span className="text-[10px] font-black tracking-widest text-[#0d6852] uppercase mb-4 font-mono">
+            Systems Showcase
           </span>
-          <h3 className="text-4xl md:text-6xl font-black text-white leading-[1.1] uppercase">
-            FEEL <br />
-            THE VELOCITY
+          <h3 className="text-4xl md:text-5xl font-black text-zinc-900 leading-[1.1] uppercase">
+            Core <br />
+            Platforms
           </h3>
-          <p className="text-zinc-400 mt-6 text-sm leading-relaxed">
-            Scroll down to slide through our experimental laboratory. Each project demonstrates our obsession with high-performance animations, fluid physics, and sleek mechanics.
+          <p className="text-zinc-550 mt-6 text-xs leading-relaxed">
+            Scroll horizontally to inspect our high-value cloud, security, and database integration platforms currently deployed globally.
           </p>
         </div>
 
@@ -109,7 +117,7 @@ export default function HorizontalScroll() {
         {projects.map((project) => (
           <div
             key={project.id}
-            className="w-[85vw] sm:w-[450px] h-[55vh] rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group shrink-0 border border-white/5 bg-zinc-900/20 backdrop-blur-md cursor-none"
+            className="w-[85vw] sm:w-[450px] h-[55vh] rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group shrink-0 border border-zinc-200/80 bg-white/70 backdrop-blur-md cursor-none"
             data-cursor="drag"
             data-cursor-text="DRAG"
           >
@@ -118,10 +126,10 @@ export default function HorizontalScroll() {
             
             {/* Top Row */}
             <div className="flex justify-between items-start relative z-10">
-              <div className="p-4 bg-white/5 rounded-2xl border border-white/5 group-hover:scale-110 transition-all duration-500 group-hover:border-violet-500/20 group-hover:bg-violet-950/20">
+              <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-200 group-hover:scale-110 transition-all duration-500 group-hover:bg-white">
                 {project.icon}
               </div>
-              <span className="text-6xl font-black tracking-tight text-white/5 select-none transition-all duration-500 group-hover:text-white/10">
+              <span className="text-6xl font-black tracking-tight text-zinc-200/40 select-none transition-all duration-500 group-hover:text-zinc-200/60 font-mono">
                 {project.id}
               </span>
             </div>
@@ -129,20 +137,20 @@ export default function HorizontalScroll() {
             {/* Bottom Row */}
             <div className="flex flex-col gap-4 relative z-10">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-violet-400">
+                <span className={`text-xs font-bold uppercase tracking-widest ${project.categoryColor} font-mono`}>
                   {project.category}
                 </span>
-                <h4 className="text-2xl md:text-3xl font-black text-white mt-1 group-hover:text-violet-300 transition-colors duration-300">
+                <h4 className="text-2xl md:text-3xl font-black text-zinc-900 mt-1 transition-colors duration-300">
                   {project.title}
                 </h4>
               </div>
-              <p className="text-zinc-400 text-sm leading-relaxed font-light">
+              <p className="text-zinc-500 text-xs leading-relaxed font-light">
                 {project.description}
               </p>
               
-              <div className="flex items-center gap-2 text-white font-bold text-xs uppercase tracking-wider mt-2 transition-all duration-300 group-hover:text-violet-400">
-                <span>Inspect Experiment</span>
-                <Eye size={14} className="text-violet-400 transition-transform duration-300 group-hover:translate-x-1" />
+              <div className="flex items-center gap-2 text-zinc-800 font-bold text-[10px] uppercase tracking-wider mt-2 transition-all duration-300 group-hover:text-zinc-900 font-mono">
+                <span>Explore Platform</span>
+                <Eye size={12} style={{ color: project.themeColor }} className="transition-transform duration-300 group-hover:translate-x-1" />
               </div>
             </div>
           </div>
@@ -150,12 +158,12 @@ export default function HorizontalScroll() {
 
         {/* Outro Slide */}
         <div className="w-[80vw] sm:w-[350px] flex flex-col justify-center shrink-0 pr-[10vw]">
-          <h3 className="text-4xl md:text-6xl font-black text-white leading-[1.1] uppercase">
-            END OF <br />
-            ORBIT.
+          <h3 className="text-4xl md:text-5xl font-black text-zinc-900 leading-[1.1] uppercase">
+            Scale <br />
+            Beyond.
           </h3>
-          <p className="text-zinc-400 mt-6 text-sm leading-relaxed">
-            Ready to explore further? Continue scrolling to experience our interactive magnetic micro-interactions and physical layouts.
+          <p className="text-zinc-550 mt-6 text-xs leading-relaxed">
+            Our systems are architected to support high-throughput corporate demands with automatic failovers.
           </p>
         </div>
       </div>
