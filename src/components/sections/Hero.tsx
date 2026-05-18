@@ -49,18 +49,18 @@ export const Hero = () => {
             key={`circle-${i}`}
             className="absolute rounded-full bg-accent-cyan/20 blur-sm"
             style={{
-              width: Math.random() * 20 + 5,
-              height: Math.random() * 20 + 5,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              width: ((i * 17) % 20) + 5,
+              height: ((i * 17) % 20) + 5,
+              left: `${(i * 23) % 100}%`,
+              top: `${(i * 37) % 100}%`,
             }}
             animate={{
               y: [0, -100, 0],
-              x: [0, Math.random() * 50 - 25, 0],
+              x: [0, ((i * 11) % 50) - 25, 0],
               opacity: [0.1, 0.5, 0.1],
             }}
             transition={{
-              duration: Math.random() * 10 + 10,
+              duration: ((i * 13) % 10) + 10,
               repeat: Infinity,
               ease: 'linear',
             }}
@@ -72,9 +72,9 @@ export const Hero = () => {
             key={`triangle-${i}`}
             className="absolute border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[20px] border-b-primary-500/20"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              transform: `rotate(${Math.random() * 360}deg)`,
+              left: `${(i * 41) % 100}%`,
+              top: `${(i * 53) % 100}%`,
+              transform: `rotate(${(i * 71) % 360}deg)`,
             }}
             animate={{
               rotate: '360deg',

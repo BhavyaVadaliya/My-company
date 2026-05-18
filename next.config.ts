@@ -81,11 +81,6 @@ const nextConfig: NextConfig = {
 
   // Production source maps (set to false to reduce build size)
   productionBrowserSourceMaps: false,
-
-  // Ignore ESLint errors during Vercel builds
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
 }
 
 export default nextConfig

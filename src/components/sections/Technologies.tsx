@@ -113,10 +113,10 @@ export const Technologies = () => {
                     <motion.div
                       animate={{ y: [0, -8, 0] }}
                       transition={{
-                        duration: 3 + Math.random() * 2,
+                        duration: 3 + ((index * 13) % 2),
                         repeat: Infinity,
                         ease: 'easeInOut',
-                        delay: Math.random() * 2
+                        delay: ((index * 17) % 20) / 10
                       }}
                       className="bg-dark-800/80 backdrop-blur-sm border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 transition-all duration-300 group-hover:bg-dark-800 group-hover:border-accent-cyan/50 group-hover:shadow-[0_0_30px_rgba(0,217,255,0.2)] group-hover:-translate-y-2 cursor-default h-full aspect-square relative overflow-hidden"
                     >

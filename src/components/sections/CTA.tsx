@@ -35,11 +35,11 @@ export const CTA = () => {
             key={i}
             className="absolute w-1 h-1 bg-white/20 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${(i * 31) % 100}%`,
+              top: `${(i * 47) % 100}%`,
             }}
             animate={{ y: [0, -20, 0], opacity: [0, 1, 0] }}
-            transition={{ duration: 3 + Math.random() * 2, repeat: Infinity, delay: Math.random() * 2 }}
+            transition={{ duration: 3 + ((i * 13) % 2), repeat: Infinity, delay: (i * 11) % 2 }}
           />
         ))}
       </div>

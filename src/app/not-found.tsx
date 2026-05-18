@@ -26,16 +26,16 @@ export default function NotFound() {
             key={i}
             className="absolute w-2 h-2 rounded-full bg-white/20 blur-sm"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${(i * 37) % 100}%`,
+              top: `${(i * 41) % 100}%`,
             }}
             animate={{
-              y: [0, Math.random() * -100 - 50, 0],
-              x: [0, Math.random() * 50 - 25, 0],
+              y: [0, -(((i * 11) % 100) + 50), 0],
+              x: [0, (((i * 13) % 50) - 25), 0],
               opacity: [0, 1, 0],
             }}
             transition={{
-              duration: 5 + Math.random() * 10,
+              duration: 5 + ((i * 17) % 10),
               repeat: Infinity,
               ease: 'linear',
             }}
