@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { Code2, MonitorPlay, ShoppingCart, Atom, Settings, Smartphone } from 'lucide-react'
 
@@ -43,7 +43,7 @@ const services = [
   },
 ]
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -53,7 +53,7 @@ const containerVariants = {
   },
 }
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { y: 50, opacity: 0 },
   visible: {
     y: 0,

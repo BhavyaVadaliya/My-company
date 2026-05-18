@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, Variants } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 import Image from 'next/image'
 
@@ -9,7 +9,7 @@ export const Hero = () => {
   const yParallax = useTransform(scrollY, [0, 1000], [0, 300])
   const opacityParallax = useTransform(scrollY, [0, 500], [1, 0])
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -17,7 +17,7 @@ export const Hero = () => {
     },
   }
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 30, opacity: 0 },
     visible: {
       y: 0,
