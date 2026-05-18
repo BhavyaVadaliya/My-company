@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://yourcompany.com'),
   title: 'Your IT Company - Web Development, E-commerce & Digital Solutions',
   description: 'Transform your business with cutting-edge digital solutions. Web development, React, Shopify, automation, and custom software.',
   keywords: 'web development, react, shopify, ecommerce, automation, digital solutions',
