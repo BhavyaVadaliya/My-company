@@ -1,21 +1,27 @@
-import { HeroV2 } from '@/components/sections/HeroV2'
-import { ServicesV2 } from '@/components/sections/ServicesV2'
-import { StatsV2 } from '@/components/sections/StatsV2'
-import { PortfolioV2 } from '@/components/sections/PortfolioV2'
-import { ProcessV2 } from '@/components/sections/ProcessV2'
-import { TestimonialsV2 } from '@/components/sections/TestimonialsV2'
-import { ContactCtaSection } from '@/components/sections/ContactCta'
+'use client'
+
+import { useEffect } from 'react'
+import { initLenis } from '@/lib/lenis'
+import { PremiumHero } from '@/components/sections/PremiumHero'
+import { VideoLikeServices } from '@/components/sections/VideoLikeServices'
+import { AnimatedStats } from '@/components/sections/AnimatedStats'
+import { PremiumPortfolio } from '@/components/sections/PremiumPortfolio'
+import { ProcessTimeline } from '@/components/sections/ProcessTimeline'
+import { ScrollTestimonials } from '@/components/sections/ScrollTestimonials'
 
 export default function Home() {
+  useEffect(() => {
+    initLenis()
+  }, [])
+
   return (
-    <main>
-      <HeroV2 />
-      <ServicesV2 />
-      <StatsV2 />
-      <PortfolioV2 />
-      <ProcessV2 />
-      <TestimonialsV2 />
-      <ContactCtaSection />
+    <main className='w-full overflow-hidden bg-white'>
+      <PremiumHero />
+      <VideoLikeServices />
+      <AnimatedStats />
+      <PremiumPortfolio />
+      <ProcessTimeline />
+      <ScrollTestimonials />
     </main>
   )
 }
